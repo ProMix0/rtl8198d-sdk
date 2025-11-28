@@ -166,8 +166,8 @@ ifeq ($(MAKECMDGOALS:preconfig_%=preconfig),preconfig)
 		CONFIG_PRODUCT=luna
 	else ifneq ($(wildcard ./vendors/Realtek/luna_xdsl/$(CONF)/$(MAKECMDGOALS:preconfig_%=%)),)
 		CONFIG_PRODUCT=luna_xdsl
-#	else ifneq ($(wildcard ./vendors/Realtek/luna_mips/$(CONF)/$(MAKECMDGOALS:preconfig_%=%)),) 
-#		CONFIG_PRODUCT=luna_mips
+	else ifneq ($(wildcard ./vendors/Realtek/luna_mips/$(CONF)/$(MAKECMDGOALS:preconfig_%=%)),) 
+		CONFIG_PRODUCT=luna_mips
 	else ifneq ($(wildcard ./vendors/Realtek/luna_ap_arm/$(CONF)/$(MAKECMDGOALS:preconfig_%=%)),) 
 		CONFIG_PRODUCT=luna_ap_arm
 	else ifneq ($(wildcard ./vendors/Realtek/luna_ap_mips/$(CONF)/$(MAKECMDGOALS:preconfig_%=%)),) 
@@ -424,7 +424,7 @@ preconfig_%: preconfig_clean_cfg
 		fi; \
 		if [ "$(CONFIG_PRODUCT)" = "luna_ap_mips" ];then  \
 			rm -f config.arch;\
-			ln -s $(VENDDIR)/config.arch config.arch;\
+			ln -s $(VENDDIR)/config.arch.mips config.arch;\
 		fi;\
 		if [ "$(CONFIG_PRODUCT)" = "luna_ap_arm" ];then  \
 			if egrep "^CONFIG_RSDK_DIR=.*-a17-EL-.*" $(ROOTDIR)/.config > /dev/null; then \
@@ -607,8 +607,8 @@ preconfig510_%:
 		echo "Change to $@. Make distclean first!" ; \
 		rm *_loaded; \
 	fi
-	make preconfig_$*;
-	sed -i "s|/asdk-10.2.0.*|"$(realpath ./)"/asdk-10.2.0-a55-EL-5.10-g2.30-a96-210331\"|" .config
+	make preconfig_$*
+	#sed -i "s|/asdk-10.2.0.*|"$(realpath ./)"/asdk-10.2.0-a55-EL-5.10-g2.30-a96-210331\"|" .config
 
 preconfig414_%:
 	echo "CONFIG_LINUXDIR=linux-4.14.x" >> .config

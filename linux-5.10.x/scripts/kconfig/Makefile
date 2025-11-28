@@ -26,8 +26,8 @@ gconfig: $(obj)/gconf
 	$(Q)$< $(silent) $(Kconfig)
 
 menuconfig: $(obj)/mconf
-	cp $(obj)/../../../vendors/Realtek/luna/conf510/9607F_demo_Board_8832c_8192xb_2efem_RFE54_RTC-WFO/config_kernel $(obj)/../../.config
-	#$(Q)$< $(silent) $(Kconfig)
+	#cp $(obj)/../../../vendors/Realtek/luna/conf510/9607F_demo_Board_8832c_8192xb_2efem_RFE54_RTC-WFO/config_kernel $(obj)/../../.config
+	$(Q)$< $(silent) $(Kconfig)
 
 config: $(obj)/conf
 	$(Q)$< $(silent) --oldaskconfig $(Kconfig)

@@ -184,9 +184,9 @@ EXTRA_CFLAGS += -I$(APOLLODIR)/ca-plat/osal/include
 EXTRA_CFLAGS += -I$(APOLLODIR)/ca-plat/osal/osal/linux_kernel
 # For 8198F OpenWRT workaround
 ifeq ($(CONFIG_OPENWRT_SDK),y)
-LINUXINCLUDE += -include $(TOPDIR)/$(RTK_DTS_DIR)/ca_ne_autoconf.h
+#LINUXINCLUDE += -include $(TOPDIR)/$(RTK_DTS_DIR)/ca_ne_autoconf.h
 else
-LINUXINCLUDE += -include $(APOLLODIR)/ca-ne/include/generated/ca_ne_autoconf.h
+#LINUXINCLUDE += -include $(APOLLODIR)/ca-ne/include/generated/ca_ne_autoconf.h
 endif
 endif
 
@@ -200,7 +200,7 @@ EXTRA_CFLAGS += -I$(APOLLODIR)/ca-plat/inc
 EXTRA_CFLAGS += -I$(APOLLODIR)/ca-plat/osal/include
 EXTRA_CFLAGS += -I$(APOLLODIR)/ca-plat/osal/osal/linux_kernel
 EXTRA_CFLAGS += -I$(APOLLODIR)/ca-plat/peri
-LINUXINCLUDE += -include $(APOLLODIR)/ca-ne/include/generated/ca_ne_autoconf.h
+#LINUXINCLUDE += -include $(APOLLODIR)/ca-ne/include/generated/ca_ne_autoconf.h
 endif
 
 ifeq ($(CONFIG_SDK_CA8277B),y)
@@ -213,7 +213,7 @@ EXTRA_CFLAGS += -I$(APOLLODIR)/ca-plat/inc
 EXTRA_CFLAGS += -I$(APOLLODIR)/ca-plat/osal/include
 EXTRA_CFLAGS += -I$(APOLLODIR)/ca-plat/osal/osal/linux_kernel
 EXTRA_CFLAGS += -I$(APOLLODIR)/ca-plat/peri
-LINUXINCLUDE += -include $(APOLLODIR)/ca-ne/include/generated/ca_ne_autoconf.h
+#LINUXINCLUDE += -include $(APOLLODIR)/ca-ne/include/generated/ca_ne_autoconf.h
 endif
 
 ifeq ($(CONFIG_SDK_RTL8198F),y)
@@ -264,13 +264,13 @@ endif
 ifeq ($(CONFIG_LUNA_G3_SERIES),y)
 # For 8198F OpenWRT workaround
 ifeq ($(CONFIG_OPENWRT_SDK),y)
-LINUXINCLUDE += -include $(TOPDIR)/$(RTK_DTS_DIR)/ca_ne_autoconf.h
+#LINUXINCLUDE += -include $(TOPDIR)/$(RTK_DTS_DIR)/ca_ne_autoconf.h
 else ifeq ($(CONFIG_CA8277B_SERIES)_$(CONFIG_RTL8277C_SERIES),y_y)
-LINUXINCLUDE += -include $(ROOTDIR)/ca_packages/ca-network-engine/1.0-r0/ca-network-engine-1.0-venus/include/generated/ca_ne_autoconf.h
+#LINUXINCLUDE += -include $(ROOTDIR)/ca_packages/ca-network-engine/1.0-r0/ca-network-engine-1.0-venus/include/generated/ca_ne_autoconf.h
 else ifeq ($(CONFIG_RTL8277C_SERIES)_$(CONFIG_RTL9607F_SERIES),y_y)
-LINUXINCLUDE += -include $(ROOTDIR)/ca_packages/ca-network-engine/1.0-r0/ca-network-engine-1.0-77c/include/generated/ca_ne_autoconf.h
+#LINUXINCLUDE += -include $(ROOTDIR)/ca_packages/ca-network-engine/1.0-r0/ca-network-engine-1.0-77c/include/generated/ca_ne_autoconf.h
 else
-LINUXINCLUDE += -include $(ROOTDIR)/ca_packages/ca-network-engine/1.0-r0/ca-network-engine-1.0/include/generated/ca_ne_autoconf.h
+#LINUXINCLUDE += -include $(ROOTDIR)/ca_packages/ca-network-engine/1.0-r0/ca-network-engine-1.0/include/generated/ca_ne_autoconf.h
 endif
 endif
 

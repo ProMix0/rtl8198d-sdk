@@ -546,7 +546,7 @@ config ADI
 	  and SSM (Silicon Secured Memory).  Intended consumers of this
 	  driver include crash and makedumpfile.
 
-source "drivers/char/aipc/Kconfig"
+#source "drivers/char/aipc/Kconfig"
 
 config RANDOM_TRUST_CPU
 	bool "Initialize RNG using CPU RNG instructions"

@@ -89,7 +89,7 @@ int rtk_fc_aclInit(void)
 			fc_db.aclAndCfReservedRule.reservedMap[RT_ACL_RESERVED_TYPE_CONTROL_PACKET_TRAP] = RTK_FC_ACLANDCF_RESERVED_CONTROL_PACKET_TRAP;
 		}
 
-#if defined(CONFIG_RTW_MULTI_AP)
+#if defined(CONFIG_RTK_L34_G3_PLATFORM)
 		assert_ok(_rtk_rg_aclAndCfReservedRuleAdd(RTK_FC_ACLANDCF_RESERVED_IEEE_1905_TRAP_PS_AND_ASSIGN_PRIORITY, NULL));
 #endif
 #if defined(RTK_FC_WLAN_HWNAT_ACCELERATION)
@@ -4640,7 +4640,9 @@ int _rtk_fc_acl_asic_init(void)
 	snprintf(fc_db.nameRsvAclType[RTK_FC_ACLANDCF_RESERVED_MC_JUMBO_DROP], sizeof(fc_db.nameRsvAclType[0]), "%s", "MC_JUMBO_DROP");
 	snprintf(fc_db.nameRsvAclType[RTK_FC_ACLANDCF_RESERVED_TTL_LESS_ONE_TRAP], sizeof(fc_db.nameRsvAclType[0]), "%s", "TTL_LESS_ONE_TRAP");
 	snprintf(fc_db.nameRsvAclType[RTK_FC_ACLANDCF_RESERVED_SMP_DISPATCH_NIC_RX_BY_ACL], sizeof(fc_db.nameRsvAclType[0]), "%s", "SMP_DISPATCH_NIC_RX_BY_ACL");
+#if defined(CONFIG_RTK_L34_G3_PLATFORM)
 	snprintf(fc_db.nameRsvAclType[RTK_FC_ACLANDCF_RESERVED_IEEE_1905_TRAP_PS_AND_ASSIGN_PRIORITY], sizeof(fc_db.nameRsvAclType[0]), "%s", "IEEE_1905_TRAP_PS_AND_ASSIGN_PRIORITY");
+#endif
 	snprintf(fc_db.nameRsvAclType[RTK_FC_ACLANDCF_RESERVED_EAPOL_TRAP_PS_AND_ASSIGN_PRIORITY], sizeof(fc_db.nameRsvAclType[0]), "%s", "EAPOL_TRAP_PS_AND_ASSIGN_PRIORITY");
 	snprintf(fc_db.nameRsvAclType[RTK_FC_ACLANDCF_RESERVED_MULTICAST_DSLITE_TRAP], sizeof(fc_db.nameRsvAclType[0]), "%s", "MULTICAST_DSLITE_TRAP");
 	snprintf(fc_db.nameRsvAclType[RTK_FC_ACLANDCF_RESERVED_L2TP_DATA_LOWER_PRIORITY], sizeof(fc_db.nameRsvAclType[0]), "%s", "L2TP_DATA_LOWER_PRIORITY");
@@ -9935,6 +9937,7 @@ static int _rtk_fc_aclAndCfReservedRuleTailReflash(void)
 					}
 					break;
 
+#if defined(CONFIG_RTK_L34_G3_PLATFORM)
 				case RTK_FC_ACLANDCF_RESERVED_IEEE_1905_TRAP_PS_AND_ASSIGN_PRIORITY:
 					{
 						memset(&ca_aal_rule, 0, sizeof(l3_cls_rule_t));
@@ -9972,6 +9975,7 @@ static int _rtk_fc_aclAndCfReservedRuleTailReflash(void)
 						ACL_RSV("add RSV[%d] IEEE_1905_TRAP_PS_AND_ASSIGN_PRIORITY @ %s", type, aal_idx_buf);
 					}
 					break;
+#endif
 
 				case RTK_FC_ACLANDCF_RESERVED_EAPOL_TRAP_PS_AND_ASSIGN_PRIORITY:
 					{
@@ -10326,8 +10330,10 @@ int _rtk_rg_aclAndCfReservedRuleAdd(rtk_rg_aclAndCf_reserved_type_t rsvType, voi
 		case RTK_FC_ACLANDCF_RESERVED_ETH_SNAP_PPPOE_NONIP_TRAP:
 			/* fall through */
 #endif
+#if defined(CONFIG_RTK_L34_G3_PLATFORM)
 		case RTK_FC_ACLANDCF_RESERVED_IEEE_1905_TRAP_PS_AND_ASSIGN_PRIORITY:
 			/* fall through */
+#endif
 		case RTK_FC_ACLANDCF_RESERVED_EAPOL_TRAP_PS_AND_ASSIGN_PRIORITY:
 			/* fall through */
 		case RTK_FC_ACLANDCF_RESERVED_WIFI_SNAP_TRANS:

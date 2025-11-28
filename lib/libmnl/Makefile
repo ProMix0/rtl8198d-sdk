@@ -5,7 +5,7 @@ all:
 	cd $(BUILD); \
 	[ -f Makefile ] || \
 	autoreconf -f && ./configure \
-		--disable-static --host=$(CROSS_HOST) --target=$(CROSS_TARGET) --prefix=$(TMPFSDIR); \
+		--disable-static --host=$(CROSS_HOST) --target=$(CROSS_TARGET) --prefix=$(TMPFSDIR) && \
 	$(MAKE) && \
 	$(MAKE) install
 

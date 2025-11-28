@@ -3364,5 +3364,5 @@ source "arch/mips/vdso/Kconfig"
 
 source "realtek/Kconfig"
 
-source "rtk_voip/Kconfig"
+#source "rtk_voip/Kconfig"
 

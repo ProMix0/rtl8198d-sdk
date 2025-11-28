@@ -6,7 +6,7 @@ all:
 	cd $(BUILD); \
 	[ -f Makefile ] || \
 	autoreconf -f && ./configure \
-		--host=$(CROSS_HOST) --target=$(CROSS_TARGET) --prefix=$(TMPFSDIR); \
+		--host=$(CROSS_HOST) --target=$(CROSS_TARGET) --prefix=$(TMPFSDIR) && \
 	$(MAKE) && \
 	$(MAKE) install
 

@@ -22,7 +22,7 @@ obj-y += uni_capability.o
 endif
 obj-$(CONFIG_RTK_VBUS_CHAIN) += vbus_chain.o
 obj-$(CONFIG_RTK_ARM64_WATCHPOINT_DEBUG) += rtk_arm64_data_breakpoint.o
-obj-$(CONFIG_LUNA) += rtk_loopdetect.o
+#obj-$(CONFIG_LUNA) += rtk_loopdetect.o
 obj-y += sys_memory.o
 obj-$(CONFIG_RTK_IPV6_ETHERNET_TUNNEL) += rtk_tunnel6_tap.o rtk_ip6_tunnel_tap.o
 ifdef CONFIG_RTK_MIRROR

@@ -88,7 +88,7 @@ SECLDFLAGS = -Wl,-z,relro -Wl,-z,now -pie
 LIB_SECCFLAGS = -fstack-protector-all -fPIC
 LIB_SECLDFLAGS = -Wl,-z,relro -Wl,-z,now
 CHECKSEC_CONFIG = $(ROOTDIR)/checksec.mk
-CHECKSEC_LIB_CONFIG = $(ROOTDIR)/checksec_lib.mk
+#CHECKSEC_LIB_CONFIG = $(ROOTDIR)/checksec_lib.mk
 export CHECKSEC_CONFIG CHECKSEC_LIB_CONFIG SECCFLAGS SECLDFLAGS LIB_SECCFLAGS LIB_SECLDFLAGS
 endif
 
@@ -211,7 +211,8 @@ $(info CONFIG_PRODUCT=$(CONFIG_PRODUCT))
 CONFIG_PRODUCT ?= luna
 CONFIG_VENDOR ?= Realtek
 VENDDIR = $(ROOTDIR)/vendors/$(CONFIG_VENDOR)/$(CONFIG_PRODUCT)/.
-DIRS    = lib user2 user 
+DIRS    = lib user 
+#DIRS    = lib user2 user 
 BUSYBOXDIR_DEST = user/busybox-1.22.1
 INSTALL_MOD_PATH = $(ROMFSDIR)
 INSTALL_PATH = $(IMAGEDIR)

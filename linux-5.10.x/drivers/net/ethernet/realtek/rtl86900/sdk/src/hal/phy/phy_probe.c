@@ -196,7 +196,7 @@ phy_probe(void)
  *      None
  */
 int32
-phy_init(void)
+rtl_phy_init(void)
 {
     uint32  i;
 

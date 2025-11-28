@@ -14,7 +14,7 @@
 
 
 
-#if !defined(__CA_TYPES_H__)	//ca_types.h
+#if 0// !defined(__CA_TYPES_H__)	//ca_types.h
 #define CA_UINT8_INVALID 0xFF
 #define CA_UINT16_INVALID 0xFFFF
 #define CA_UINT32_INVALID 0xFFFFFFFF

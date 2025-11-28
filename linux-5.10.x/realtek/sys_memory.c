@@ -10,7 +10,7 @@ extern struct proc_dir_entry *realtek_proc;
 
 static int sys_memory_proc_read(struct seq_file *s, void *v)
 {
-	#if CONFIG_MIPS
+	#if CONFIG_MIPS && defined(CONFIG_LUNA_MEMORY_AUTO_DETECTION)
 	extern unsigned int memctlc_dram_size(void);
 	unsigned int size = memctlc_dram_size();
 	seq_printf(s, "%u\n", size >> 10);

@@ -1,0 +1,6 @@
+Makefile.in
+config
+config.arch
+.config
+preconfig*
+

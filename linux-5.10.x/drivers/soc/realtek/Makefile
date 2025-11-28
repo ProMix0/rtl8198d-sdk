@@ -26,9 +26,9 @@ endif
 obj-$(CONFIG_E8B) += led-power.o
 obj-$(CONFIG_RTL8672_SW_USB_LED)    += led-usb.o
 obj-$(CONFIG_RTL9607C) += soc_rtl960xc.o
-obj-$(CONFIG_RTK_SOC_RTL9607C) += board_rtl960xc.o
+#obj-$(CONFIG_RTK_SOC_RTL9607C) += board_rtl960xc.o
 endif
-obj-$(CONFIG_RTK_SOC_RTL9607C) += board_rtl960xc.o
+#obj-$(CONFIG_RTK_SOC_RTL9607C) += board_rtl960xc.o
 obj-$(CONFIG_RTK_SOC_RTL8198D) += board_rtl8198d.o
 ifndef CONFIG_CORTINA_BOARD_FPGA
 obj-$(CONFIG_ARM64) += soc_arm.o

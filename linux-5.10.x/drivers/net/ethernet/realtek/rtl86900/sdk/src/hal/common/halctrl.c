@@ -85,7 +85,7 @@ hal_init(void)
     }
 
     /* Init PHY */
-    if ((ret = phy_init()) != RT_ERR_OK)
+    if ((ret = rtl_phy_init()) != RT_ERR_OK)
     {
         RT_ERR(ret, MOD_HAL, "phy_init failed!!");
         return ret;

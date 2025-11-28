@@ -63,6 +63,6 @@ phy_probe(void);
  *      None
  */
 extern int32
-phy_init(void);
+rtl_phy_init(void);
 
 #endif /* __HAL_PHY_PROBE_H__ */

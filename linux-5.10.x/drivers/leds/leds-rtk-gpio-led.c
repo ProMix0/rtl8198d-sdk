@@ -10,7 +10,7 @@
 #include <linux/leds.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
-#include <soc/cortina/registers.h>
+//#include <soc/cortina/registers.h>
 
 #include "../soc/realtek/led-generic.h"
 

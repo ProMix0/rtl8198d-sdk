@@ -284,9 +284,9 @@ endif #CONFIG_USE_RSDK_WRAPPER
 	for i in $(dir_y) ; do \
 		if [ -d "$$i" ]; then \
 			if [ ! -f $$i/Makefile ]; then \
-				cd $$i && ./configure --host=$(CROSS_HOST) --target=$(CROSS_TARGET) && cd -; \
+				cd $$i && ./configure --host=$(CROSS_HOST) --target=$(CROSS_TARGET) && cd - || exit 1; \
 			fi; \
-			$(MAKE) -C $$i; \
+			$(MAKE) -C $$i || exit 1; \
 		fi \
 	done
 ifeq ($(CONFIG_LIB_LIBSSL_FORCE),y)

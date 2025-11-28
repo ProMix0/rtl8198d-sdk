@@ -31,6 +31,8 @@
 #include <bspchip.h> // for smp_affinity setting
 #endif
 
+#include "../pe/src/ca_ipc_pe.h"
+
 #include "rtk_fc_struct.h"
 #include "rtk_fc_callback.h"
 #include "rtk_fc_define.h"

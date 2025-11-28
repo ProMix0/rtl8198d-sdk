@@ -15,6 +15,9 @@
 #include "rt_stat_ext.h"
 #endif
 #include <common/error.h>
+#include <linux/netdevice.h>
+
+#define u32 unsigned int
 
 #if defined(CONFIG_RTL_MULTI_LAN_DEV)
 static int is_rtk_nic_dev(struct net_device *dev)
